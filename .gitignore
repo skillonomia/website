@@ -2,6 +2,7 @@
 node_modules/
 coverage/
 .lighthouseci/
+out/
 test-results/
 playwright-report/
 *.log

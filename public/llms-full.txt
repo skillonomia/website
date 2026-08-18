@@ -1,0 +1,21 @@
+# Skillonomia v1.0.0
+
+Skillonomia is Apache-2.0 self-hosted software for a registry of Verified Skill Packages. It records provenance, integrity, review, compatibility metadata, adoption receipts, and observed outcomes. It is not a hosted registry service, and this public website does not operate a live Owner Console; the landing-page console is illustrative.
+
+Canonical links
+- Website and full documentation: https://skillonomia.ai/docs/
+- Product source: https://github.com/skillonomia/skillonomia
+- v1.0.0 release: https://github.com/skillonomia/skillonomia/releases/tag/v1.0.0
+- Public source commit: https://github.com/skillonomia/skillonomia/commit/1de63be92ab67de79b3888468bcf7fc89b4127d8
+- Frozen source lineage: 00334c2c2def158eac1ff5ca1b586db75100bf46
+
+Release and install paths
+- npm CLI: @skillonomia/cli@1.0.0 (latest 1.0.0). Install with: npm install -g @skillonomia/cli
+- Container: ghcr.io/skillonomia/skillonomia:1.0.0. Immutable reference: ghcr.io/skillonomia/skillonomia@sha256:80f5f00ab4fe60ecd89579fe66d33775356149dfced23af2548cdb64e4cf4769
+- Release asset: Linux x86_64 binary. This website independently confirms the Linux x86_64 binary and container paths only. See the canonical README for its scoped platform notes; this document makes no additional macOS or Windows support claim.
+
+Interfaces and boundaries
+- Interfaces include MCP tools and a local HTTP REST API for package lifecycle, review, verification, adoption, receipts, assignments, observations, and administration.
+- The server is self-hosted. Its listener is plain HTTP and defaults to loopback; serving another host requires a TLS-terminating reverse proxy and no direct registry-port publication.
+- Verification is provenance and recorded process, not a safety guarantee. Declared sandbox requirements are not runtime sandbox enforcement.
+- For the complete canonical README, commands, platform caveats, API surface, and security model, read https://skillonomia.ai/docs/.

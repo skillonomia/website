@@ -3,7 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const evidenceDir = "/Users/askhatsoltanov/output_to_user/skillonomia/site-v1";
+const evidenceDir =
+  process.env.SKILLONOMIA_EVIDENCE_DIR ?? path.join(process.cwd(), "test-results", "evidence");
 const viewports = [
   { name: "mobile-360", width: 360, height: 800 },
   { name: "mobile-390", width: 390, height: 844 },
@@ -172,3 +173,55 @@ test("respects reduced motion and keeps the narrative readable", async ({ page }
   await expect(page.getByTestId("capability-lifecycle")).toBeVisible();
   await expect(page.locator("#capability")).not.toHaveAttribute("data-motion", "ready");
 });
+
+test("publishes release documentation and crawler discovery endpoints", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /view source on github/i })).toHaveAttribute(
+    "href",
+    "https://github.com/skillonomia/skillonomia",
+  );
+  await expect(page.getByRole("link", { name: /skillonomia v1\.0\.0 release/i })).toHaveAttribute(
+    "href",
+    "https://github.com/skillonomia/skillonomia/releases/tag/v1.0.0",
+  );
+  await expect(page.getByRole("link", { name: /read full documentation/i })).toHaveAttribute("href", "/docs/");
+
+  await page.goto("/docs/");
+  await expect(page.getByRole("heading", { level: 1, name: "Skillonomia v1.0.0" })).toBeVisible();
+  await expect(page.getByText(/self-hosted software, not a hosted registry service/i)).toBeVisible();
+
+  const llms = await page.goto("/llms.txt");
+  expect(await llms?.text()).toContain("https://github.com/skillonomia/skillonomia/releases/tag/v1.0.0");
+  const robots = await page.goto("/robots.txt");
+  expect(await robots?.text()).toContain("https://skillonomia.ai/sitemap.xml");
+  const sitemap = await page.goto("/sitemap.xml");
+  expect(await sitemap?.text()).toContain("https://skillonomia.ai/docs/");
+});
+
+for (const viewport of [
+  { name: "mobile-390", width: 390, height: 844 },
+  { name: "desktop-1440", width: 1440, height: 900 },
+]) {
+  test(`keeps documentation readable and accessible at ${viewport.name}`, async ({ page }) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto("/docs/");
+    await page.evaluate(() => document.fonts.ready);
+
+    await expect(page.getByRole("heading", { level: 1, name: "Skillonomia v1.0.0" })).toBeVisible();
+    await expect(page.locator("#supported-platforms")).toBeAttached();
+
+    const dimensions = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth + 1);
+
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    const blocking = results.violations.filter(
+      (violation) => violation.impact === "critical" || violation.impact === "serious",
+    );
+    expect(blocking).toEqual([]);
+  });
+}

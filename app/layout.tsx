@@ -9,10 +9,26 @@ import "@fontsource/ibm-plex-mono/latin-600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "Skillonomia — Capabilities that travel",
+  metadataBase: new URL("https://skillonomia.ai"),
+  title: {
+    default: "Skillonomia — Verified skill packages",
+    template: "%s | Skillonomia",
+  },
   description:
-    "Build, verify, share, and observe durable capabilities from real agent workflows.",
+    "Skillonomia is Apache-2.0 self-hosted software for signed, reviewed, verified skill packages and recorded adoption evidence.",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  authors: [{ name: "Skillonomia", url: "https://skillonomia.ai" }],
+  creator: "Skillonomia",
+  publisher: "Skillonomia",
+  keywords: [
+    "Skillonomia",
+    "verified skill packages",
+    "self-hosted registry",
+    "agent workflows",
+    "MCP",
+    "software supply chain",
+  ],
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -23,10 +39,19 @@ export const metadata: Metadata = {
     apple: "/brand/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Skillonomia — Capabilities that travel",
+    title: "Skillonomia — Verified skill packages",
     description:
-      "Build, verify, share, and observe durable capabilities from real agent workflows.",
+      "Apache-2.0 self-hosted software for signed, reviewed, verified skill packages and recorded adoption evidence.",
+    url: "/",
+    type: "website",
+    siteName: "Skillonomia",
     images: [{ url: "/brand/skillonomia-og.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Skillonomia — Verified skill packages",
+    description: "Self-hosted software for signed, reviewed, verified skill packages.",
+    images: ["/brand/skillonomia-og.png"],
   },
 };
 

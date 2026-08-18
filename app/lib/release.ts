@@ -1,0 +1,11 @@
+export const siteUrl = "https://skillonomia.ai";
+export const repositoryUrl = "https://github.com/skillonomia/skillonomia";
+export const releaseUrl = `${repositoryUrl}/releases/tag/v1.0.0`;
+export const sourceSha = "1de63be92ab67de79b3888468bcf7fc89b4127d8";
+export const frozenSourceSha = "00334c2c2def158eac1ff5ca1b586db75100bf46";
+export const sourceCommitUrl = `${repositoryUrl}/commit/${sourceSha}`;
+export const npmPackage = "@skillonomia/cli@1.0.0";
+export const installCommand = "npm install -g @skillonomia/cli";
+export const ghcrImage = "ghcr.io/skillonomia/skillonomia:1.0.0";
+export const ghcrDigest = "sha256:80f5f00ab4fe60ecd89579fe66d33775356149dfced23af2548cdb64e4cf4769";
+export const ghcrDigestRef = `ghcr.io/skillonomia/skillonomia@${ghcrDigest}`;

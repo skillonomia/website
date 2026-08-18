@@ -1,0 +1,10 @@
+# Skillonomia
+
+Skillonomia is self-hosted software for verified skill packages; this website is documentation, not a hosted registry service.
+
+- Documentation: https://skillonomia.ai/docs/
+- Source: https://github.com/skillonomia/skillonomia
+- v1.0.0 release: https://github.com/skillonomia/skillonomia/releases/tag/v1.0.0
+- License: Apache-2.0
+- Install: npm install -g @skillonomia/cli
+- Container: ghcr.io/skillonomia/skillonomia:1.0.0

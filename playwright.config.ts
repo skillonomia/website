@@ -10,7 +10,7 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "npm run dev -- -p 3117",
+    command: "npm run dev -- -H 127.0.0.1 -p 3117",
     url: "http://127.0.0.1:3117",
     reuseExistingServer: false,
     timeout: 120_000,
