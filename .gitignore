@@ -1,0 +1,10 @@
+.next/
+node_modules/
+coverage/
+.lighthouseci/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.env*
+!.env.example
